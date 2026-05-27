@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tacettin Can Çeliktürk – Junior Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0b0e14;
+  --bg2:#111520;
+  --bg3:#161b28;
+  --accent:#4FFFE1;
+  --accent2:#A78BFA;
+  --text:#e8eaf2;
+  --muted:#7b82a0;
+  --border:rgba(255,255,255,0.07);
+  --card:rgba(255,255,255,0.04);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Sora',sans-serif;
+  font-size:15px;
+  line-height:1.7;
+  overflow-x:hidden;
+}
+.mono{font-family:'DM Mono',monospace}
+.serif{font-family:'DM Serif Display',serif}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 3rem;
+  background:rgba(11,14,20,0.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'DM Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:0.05em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:0.04em;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  padding:8rem 3rem 4rem;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(79,255,225,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 20% 60%, rgba(167,139,250,0.07) 0%, transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;
+  opacity:0.4;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black 30%,transparent 100%);
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.hero-tag{
+  display:inline-block;
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  color:var(--accent);
+  letter-spacing:0.12em;
+  background:rgba(79,255,225,0.07);
+  border:1px solid rgba(79,255,225,0.2);
+  padding:5px 14px;
+  border-radius:100px;
+  margin-bottom:1.5rem;
+}
+.hero-name{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(3rem,7vw,5.5rem);
+  line-height:1.05;
+  letter-spacing:-0.02em;
+  margin-bottom:1.2rem;
+}
+.hero-name em{color:var(--accent);font-style:italic}
+.hero-desc{
+  font-size:1rem;
+  color:var(--muted);
+  max-width:520px;
+  line-height:1.8;
+  margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 24px;
+  font-size:13px;font-weight:500;
+  text-decoration:none;
+  border-radius:8px;
+  transition:all 0.2s;
+  cursor:pointer;
+  font-family:'Sora',sans-serif;
+}
+.btn-primary{background:var(--accent);color:#0b0e14;border:none}
+.btn-primary:hover{background:#38f0d4;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:rgba(255,255,255,0.2);background:var(--card)}
+.hero-stats{
+  display:flex;gap:3rem;margin-top:3.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid var(--border);
+}
+.stat-val{font-family:'DM Serif Display',serif;font-size:2.2rem;color:var(--text)}
+.stat-label{font-size:12px;color:var(--muted);font-family:'DM Mono',monospace;letter-spacing:0.06em;margin-top:2px}
+
+section{padding:6rem 3rem;max-width:1100px;margin:0 auto}
+.section-label{
+  font-family:'DM Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.14em;
+  color:var(--accent);
+  margin-bottom:0.6rem;
+}
+.section-title{
+  font-family:'DM Serif Display',serif;
+  font-size:2.6rem;
+  line-height:1.1;
+  margin-bottom:3rem;
+}
+
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:1px;
+  background:var(--border);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+}
+.skill-cell{
+  background:var(--bg2);
+  padding:1.4rem 1.6rem;
+  transition:background 0.2s;
+}
+.skill-cell:hover{background:var(--bg3)}
+.skill-cat{font-size:11px;font-family:'DM Mono',monospace;color:var(--accent2);letter-spacing:0.08em;margin-bottom:0.5rem}
+.skill-items{font-size:13.5px;color:var(--text);line-height:1.9}
+
+.timeline{display:flex;flex-direction:column;gap:0}
+.timeline-item{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:2rem;
+  position:relative;
+}
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  left:168px;top:8px;bottom:-2rem;
+  width:1px;
+  background:var(--border);
+}
+.timeline-item:last-child::before{display:none}
+.tl-date{
+  font-family:'DM Mono',monospace;
+  font-size:11.5px;
+  color:var(--muted);
+  padding-top:4px;
+  text-align:right;
+  line-height:1.6;
+}
+.tl-body{
+  padding-bottom:3rem;
+  padding-left:2rem;
+  position:relative;
+}
+.tl-body::before{
+  content:'';
+  position:absolute;
+  left:-4px;top:8px;
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 3px rgba(79,255,225,0.12);
+}
+.tl-role{font-size:1.05rem;font-weight:600;margin-bottom:2px}
+.tl-company{font-size:13px;color:var(--accent2);font-family:'DM Mono',monospace;letter-spacing:0.04em;margin-bottom:1rem}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+.tl-bullets li{
+  font-size:13.5px;color:var(--muted);line-height:1.7;
+  padding-left:16px;
+  position:relative;
+}
+.tl-bullets li::before{
+  content:'→';
+  position:absolute;left:0;
+  color:var(--accent);
+  font-size:11px;
+  top:2px;
+}
+
+.project-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:2rem 2.4rem;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.project-card:hover{border-color:rgba(79,255,225,0.25);transform:translateY(-2px)}
+.project-tag{
+  display:inline-block;
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--accent);
+  background:rgba(79,255,225,0.07);
+  border:1px solid rgba(79,255,225,0.15);
+  padding:3px 12px;border-radius:100px;
+  margin-bottom:1rem;
+}
+.project-title{font-family:'DM Serif Display',serif;font-size:1.5rem;margin-bottom:0.8rem}
+.project-desc{color:var(--muted);font-size:13.5px;line-height:1.8;margin-bottom:1.4rem}
+.project-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:4px 12px;border-radius:100px;
+}
+
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.cert-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:12px;padding:1.2rem 1.5rem;
+  transition:border-color 0.2s;
+}
+.cert-card:hover{border-color:rgba(167,139,250,0.3)}
+.cert-name{font-size:14px;font-weight:500;margin-bottom:4px}
+.cert-year{font-family:'DM Mono',monospace;font-size:11px;color:var(--accent2)}
+
+.lang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.lang-card{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:10px;padding:1rem 1.2rem;
+}
+.lang-name{font-weight:500;font-size:14px}
+.lang-level{
+  font-family:'DM Mono',monospace;font-size:11px;
+  margin-top:4px;
+  padding:2px 10px;display:inline-block;
+  border-radius:100px;
+}
+.lang-level.native{background:rgba(79,255,225,0.1);color:var(--accent)}
+.lang-level.c1{background:rgba(99,179,237,0.1);color:#63b3ed}
+.lang-level.a2{background:rgba(113,128,150,0.15);color:var(--muted)}
+
+.contact-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  border-radius:16px;overflow:hidden;
+}
+.contact-item{
+  background:var(--bg2);padding:1.6rem 2rem;
+  display:flex;flex-direction:column;gap:4px;
+  transition:background 0.2s;
+}
+.contact-item:hover{background:var(--bg3)}
+.contact-lbl{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.06em}
+.contact-val{font-size:14px;color:var(--text)}
+.contact-val a{color:var(--accent);text-decoration:none}
+.contact-val a:hover{text-decoration:underline}
+
+footer{
+  text-align:center;padding:3rem;
+  border-top:1px solid var(--border);
+  font-family:'DM Mono',monospace;font-size:11px;
+  color:var(--muted);letter-spacing:0.06em;
+}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-content>*{animation:fadeUp 0.7s ease both}
+.hero-tag{animation-delay:0.1s}
+.hero-name{animation-delay:0.2s}
+.hero-desc{animation-delay:0.3s}
+.hero-actions{animation-delay:0.4s}
+.hero-stats{animation-delay:0.5s}
+
+@media(max-width:700px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  section{padding:4rem 1.5rem}
+  .hero{padding:7rem 1.5rem 3rem}
+  .hero-stats{gap:2rem;flex-wrap:wrap}
+  .timeline-item{grid-template-columns:1fr}
+  .timeline-item::before{display:none}
+  .tl-date{text-align:left;padding-bottom:0.2rem}
+  .tl-body{padding-left:1rem}
+  .contact-row{grid-template-columns:1fr}
+  .hero-name{font-size:2.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">TCÇ.dev</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">AVAILABLE FOR OPPORTUNITIES</div>
+    <h1 class="hero-name">Tacettin<br>Can <em>Çeliktürk</em></h1>
+    <p class="hero-desc">Junior Data Analyst with hands-on experience in ERP/CRM systems, logistics data pipelines, and SQL-based analysis. Passionate about turning raw data into decisions that matter.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-ghost">View experience</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">1+</div>
+        <div class="stat-label">YEARS EXP.</div>
+      </div>
+      <div>
+        <div class="stat-val">2</div>
+        <div class="stat-label">ROLES HELD</div>
+      </div>
+      <div>
+        <div class="stat-val">300K+</div>
+        <div class="stat-label">ROWS ANALYSED</div>
+      </div>
+      <div>
+        <div class="stat-val">4</div>
+        <div class="stat-label">LANGUAGES</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="skills">
+  <div class="section-label">EXPERTISE</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <div class="skill-cat">DATABASES</div>
+      <div class="skill-items">Microsoft SQL Server<br>PostgreSQL</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">ENTERPRISE SYSTEMS</div>
+      <div class="skill-items">Microsoft Dynamics 365<br>ERP / CRM Operations</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">MODELLING</div>
+      <div class="skill-items">BPMN<br>UML<br>Process Mapping</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">PROGRAMMING</div>
+      <div class="skill-items">Python<br>Java<br>SQL</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">TOOLS</div>
+      <div class="skill-items">Jira<br>Git<br>Excel (Advanced)</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">METHODOLOGY</div>
+      <div class="skill-items">Agile / Scrum<br>User Stories<br>Gap Analysis</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">ANALYTICS</div>
+      <div class="skill-items">Data Reporting<br>Dashboard Design<br>KPI Tracking</div>
+    </div>
+    <div class="skill-cell">
+      <div class="skill-cat">MACHINE LEARNING</div>
+      <div class="skill-items">Logistic Regression<br>SGDClassifier<br>Feature Engineering</div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="section-label">CAREER</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="tl-date">08/2025<br>→ 03/2026</div>
+      <div class="tl-body">
+        <div class="tl-role">CRM/ERP System Analyst</div>
+        <div class="tl-company">ALA Food Cash & Carry · Warsaw, Poland</div>
+        <ul class="tl-bullets">
+          <li>Monitored and maintained Microsoft Dynamics 365 ERP/CRM environment, tracking system performance and escalating anomalies to ensure operational continuity across business units.</li>
+          <li>Produced recurring Excel-based analytical reports consolidating data from multiple system sources into structured, actionable management summaries.</li>
+          <li>Performed systematic data entry and record updates across ERP/CRM modules, maintaining integrity and consistency with business process standards.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-date">03/2024<br>→ 11/2024</div>
+      <div class="tl-body">
+        <div class="tl-role">Logistics Data Analyst</div>
+        <div class="tl-company">Force Global · Warsaw, Poland</div>
+        <ul class="tl-bullets">
+          <li>Tracked end-to-end order and shipment lifecycles, monitoring logistics pipelines and flagging delays or discrepancies to support timely operational resolution.</li>
+          <li>Developed and maintained data reporting outputs and dashboards providing visibility into logistics performance metrics across active shipment portfolios.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-label">WORK</div>
+  <h2 class="section-title">Projects</h2>
+  <div class="project-card">
+    <div class="project-tag">DATA ANALYSIS · ML</div>
+    <h3 class="project-title">Traffic Crash Severity Analysis & Injury Prediction</h3>
+    <p class="project-desc">End-to-end analysis on 300,000+ real traffic crashes from the Chicago Police Department's E-Crash system. Performed exploratory data analysis uncovering relationships between environmental conditions (weather, lighting, road surface), speed limits, and injury outcomes. Developed and evaluated two classification models to predict crash injury severity.</p>
+    <div class="project-chips">
+      <span class="chip">Python</span>
+      <span class="chip">Logistic Regression</span>
+      <span class="chip">SGDClassifier</span>
+      <span class="chip">EDA</span>
+      <span class="chip">Feature Engineering</span>
+      <span class="chip">Chicago Open Data</span>
+      <span class="chip">PJATK</span>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">EDUCATION</div>
+  <h2 class="section-title">Academic & Certifications</h2>
+  <div class="project-card" style="margin-bottom:1.5rem">
+    <div class="project-tag">2023 – 2027</div>
+    <h3 class="project-title">Bachelor of Information Management</h3>
+    <p class="project-desc" style="margin-bottom:0">Polsko-Japońska Akademia Technik Komputerowych (PJATK) · Warsaw, Poland</p>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-name">IBM Introduction to Data Analytics</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">IBM Excel Basics for Data Analytics</div>
+      <div class="cert-year">2026</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-name">IELTS – 6.0 (C1 English)</div>
+      <div class="cert-year">2022</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">COMMUNICATION</div>
+  <h2 class="section-title">Languages</h2>
+  <div class="lang-grid">
+    <div class="lang-card">
+      <div class="lang-name">Turkish</div>
+      <div class="lang-level native">Native</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">English</div>
+      <div class="lang-level c1">C1 Advanced</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">Polish</div>
+      <div class="lang-level a2">A2</div>
+    </div>
+    <div class="lang-card">
+      <div class="lang-name">German</div>
+      <div class="lang-level a2">A2</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">LET'S CONNECT</div>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-row">
+    <div class="contact-item">
+      <div class="contact-lbl">EMAIL</div>
+      <div class="contact-val"><a href="mailto:contact.cancelikturk@gmail.com">contact.cancelikturk@gmail.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-lbl">PHONE</div>
+      <div class="contact-val">+48 511 458 261</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-lbl">LOCATION</div>
+      <div class="contact-val">Warsaw, Poland</div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-lbl">LINKEDIN</div>
+      <div class="contact-val"><a href="https://linkedin.com/in/can-%C3%A7elikturk-491b41250/" target="_blank">linkedin.com/in/can-çeliktürk</a></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Tacettin Can Çeliktürk · Junior Data Analyst · Warsaw
+</footer>
+
+</body>
+</html>
